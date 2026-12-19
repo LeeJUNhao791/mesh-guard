@@ -1,0 +1,108 @@
+# mesh-guard — Actual Offline CLI & Action Summary Transcript
+# Provenance: Executed locally with Node.js v22.14.0 on bundled samples/cuboid-120x80x40-mm.stl and samples/expected.json.
+# Boundary: Raw CLI stdout and raw GITHUB_STEP_SUMMARY Markdown from scripts/run_action.mjs.
+#           Not a GitHub PR web UI screenshot or live Actions recording.
+# Redactions: Host-specific paths replaced with <TMP>/.
+
+
+=== 1/5 CLI check: bundled cuboid sample with --unit mm (PASS) ===
+$ node scripts/check_stl.mjs samples/cuboid-120x80x40-mm.stl --unit mm --expect samples/expected.json
+{
+  "status": "pass",
+  "format": "ASCII",
+  "coordinate_unit": "mm",
+  "dimensions_mm": {
+    "x": 120,
+    "y": 80,
+    "z": 40
+  },
+  "expected_mm": {
+    "x": 120,
+    "y": 80,
+    "z": 40
+  },
+  "tolerance_mm": 0.1,
+  "deviation_mm": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "within_tolerance": {
+    "x": true,
+    "y": true,
+    "z": true
+  },
+  "scale_hint": null
+}
+[exit_code=0]
+
+=== 2/5 CLI check: bundled cuboid sample with --unit m (1000x FAIL) ===
+$ node scripts/check_stl.mjs samples/cuboid-120x80x40-mm.stl --unit m --expect samples/expected.json
+{
+  "status": "fail",
+  "format": "ASCII",
+  "coordinate_unit": "m",
+  "dimensions_mm": {
+    "x": 120000,
+    "y": 80000,
+    "z": 40000
+  },
+  "expected_mm": {
+    "x": 120,
+    "y": 80,
+    "z": 40
+  },
+  "tolerance_mm": 0.1,
+  "deviation_mm": {
+    "x": 119880,
+    "y": 79920,
+    "z": 39960
+  },
+  "within_tolerance": {
+    "x": false,
+    "y": false,
+    "z": false
+  },
+  "scale_hint": 1000
+}
+[exit_code=1]
+
+=== 3/5 Action step summary Markdown (mm -> PASS) ===
+$ MESH_GUARD_UNIT=mm node scripts/run_action.mjs
+## Mesh Guard STL dimensions
+
+**PASS**
+
+| Axis | Expected (mm) | Actual (mm) |
+| --- | ---: | ---: |
+| X | 120 | 120 |
+| Y | 80 | 80 |
+| Z | 40 | 40 |
+
+Tolerance: 0.1 mm
+[exit_code=0]
+
+=== 4/5 Action step summary Markdown (m -> FAIL) ===
+$ MESH_GUARD_UNIT=m node scripts/run_action.mjs
+## Mesh Guard STL dimensions
+
+**FAIL**
+
+| Axis | Expected (mm) | Actual (mm) |
+| --- | ---: | ---: |
+| X | 120 | 120000 |
+| Y | 80 | 80000 |
+| Z | 40 | 40000 |
+
+Tolerance: 0.1 mm
+
+Possible unit mismatch: 1000× difference.
+[exit_code=1]
+
+=== 5/5 CLI check: missing input guard (invalid -> exit 2) ===
+$ node scripts/check_stl.mjs samples/missing.stl --unit mm --expect samples/expected.json
+{
+  "status": "invalid",
+  "error": "ENOENT: no such file or directory, open '.\\samples\\missing.stl'"
+}
+[exit_code=2]

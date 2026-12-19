@@ -24,6 +24,10 @@ Both jobs checked the same STL against 120 × 80 × 40 mm with a 0.1 mm toleranc
 | --- | --- |
 | <img src="docs/images/mesh-guard-action-mm-pass.webp" width="440" alt="GitHub Actions millimeter job summary showing PASS, with measured X, Y, and Z dimensions of 120, 80, and 40 mm."> | <img src="docs/images/mesh-guard-action-m-fail.webp" width="440" alt="GitHub Actions meter job summary showing FAIL, with measured X, Y, and Z dimensions of 120,000, 80,000, and 40,000 mm and a possible 1000× unit mismatch."> |
 
+![15-second offline CLI and Action Markdown summary walkthrough on bundled cuboid-120x80x40-mm.stl sample](docs/images/mesh-guard-demo.gif)
+
+*15-second terminal replay rendered from actual local `scripts/check_stl.mjs` and `scripts/run_action.mjs` runs on bundled sample fixtures (`samples/cuboid-120x80x40-mm.stl`, `samples/expected.json`); raw Markdown output only, not a GitHub PR UI recording. See the [verbatim transcript](docs/images/mesh-guard-demo-transcript.txt).*
+
 ## Try the sample
 
 The online demo and current `main` include **Try sample**, added after v0.1.0.

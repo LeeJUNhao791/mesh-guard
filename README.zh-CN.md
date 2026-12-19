@@ -20,6 +20,10 @@ v0.3.1 文档补丁见[版本说明](docs/releases/v0.3.1.md)；下方 Action �
 | --- | --- |
 | <img src="docs/images/mesh-guard-action-mm-pass.webp" width="440" alt="GitHub Actions 的毫米任务摘要显示 PASS，X、Y、Z 三轴实测值分别为 120、80、40 mm。"> | <img src="docs/images/mesh-guard-action-m-fail.webp" width="440" alt="GitHub Actions 的米制任务摘要显示 FAIL，X、Y、Z 三轴实测值分别为 120000、80000、40000 mm，并提示可能存在 1000 倍的单位差异。"> |
 
+![mesh-guard 15 秒离线命令行与 Action Markdown 摘要演示，基于内置 cuboid-120x80x40-mm.stl 样例](docs/images/mesh-guard-demo.gif)
+
+*15 秒终端回放由本地真实执行 `scripts/check_stl.mjs` 与 `scripts/run_action.mjs`（内置 `samples/cuboid-120x80x40-mm.stl` 与 `samples/expected.json`）渲染生成；仅展示原始 Markdown 文本，非 GitHub PR 页面录屏。完整逐字记录见 [mesh-guard-demo-transcript.txt](docs/images/mesh-guard-demo-transcript.txt)。*
+
 ## 一键体验
 
 在线页面和当前 `main` 已包含 **Try sample**；该按钮在 `v0.1.0` 之后加入。
