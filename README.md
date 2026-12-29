@@ -4,15 +4,11 @@
 [![Release](https://img.shields.io/github/v/release/LeeJUNhao791/mesh-guard)](https://github.com/LeeJUNhao791/mesh-guard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Open Mesh Guard online](https://leejunhao791.github.io/mesh-guard/)
 
-A browser-based STL dimension checker for detecting unit and scale errors.
+A browser-based STL dimension checker for detecting unit and scale errors. Open an ASCII or binary STL, choose the unit used on export (`mm` or `m`), and read the X, Y, and Z spans in millimeters. Enter all three expected dimensions to compare the model against a tolerance (default `0.1 mm`).
 
-Open an ASCII or binary STL, choose the unit used on export, and read the X, Y, and Z spans in millimeters. Enter all three expected dimensions to compare the model against a tolerance. The default is 0.1 mm.
-
-The browser reads the file locally. When all three axes show a similar 1000× or 0.001× difference from the expected dimensions, Mesh Guard flags a possible unit error.
-
-[Open Mesh Guard online](https://leejunhao791.github.io/mesh-guard/).
+The browser reads the file locally without uploading it. Because STL carries no unit metadata, select the export unit manually; when all three axes show a similar 1000× or 0.001× difference from the expected dimensions, Mesh Guard flags a possible unit error.
 
 The v0.3.1 documentation patch is described in the [release notes](docs/releases/v0.3.1.md); the Action examples below use the published v0.3.0 version.
 
@@ -36,6 +32,16 @@ The online demo and current `main` include **Try sample**, added after v0.1.0.
 2. Select **Meters (m)** and click **Check dimensions**. All three axes fail and Mesh Guard shows a **1000×** scale hint.
 
 To try the manual workflow, download the [sample STL](samples/cuboid-120x80x40-mm.stl) and choose or drop it into the checker.
+
+## Check your own STL
+
+1. Choose or drop an `.stl` file and select its export coordinate unit.
+2. To measure only, leave all three expected dimensions blank. To verify against targets, enter all three X/Y/Z expected dimensions in millimeters; dimensions and tolerance must be nonnegative.
+3. Click **Check dimensions** to view raw spans, converted millimeter dimensions, and expected values, deviations, and per-axis verdicts when comparing.
+
+Deviation is `measured − expected`. A model shows **PASS** when every axis is within tolerance, and **FAIL** otherwise. Re-check after editing any input.
+
+When all three axes differ by roughly `1000×` or `0.001×`, Mesh Guard prompts you to verify export units and settings without modifying the model. Measurements follow the STL coordinate axes, so model rotation changes bounding-box spans. This checks dimensions only; it does not check watertightness, printability, or manufacturing accuracy.
 
 ## Save the reference dimensions
 
